@@ -1243,7 +1243,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/framework",
-                "reference": "7041696863253b920053b6d97bdace470eab0d0c"
+                "reference": "3567bbedab55f2ba6fe7f2a31685fabf1be58e9f"
             },
             "require": {
                 "amphp/amp": "^3.1",
@@ -1254,6 +1254,7 @@
                 "amphp/socket": "^2.4",
                 "amphp/websocket-server": "^4.0",
                 "ext-gmp": "*",
+                "ext-intl": "*",
                 "ext-mbstring": "*",
                 "ext-openssl": "*",
                 "ext-pdo_sqlite": "*",
@@ -1283,7 +1284,14 @@
             "license": [
                 "MIT"
             ],
+            "authors": [
+                {
+                    "name": "Helge Sverre",
+                    "homepage": "https://helgesver.re"
+                }
+            ],
             "description": "A framework for building telnet, SSH and web bulletin board systems, on Tempest and Amp.",
+            "homepage": "https://github.com/getcarrier/carrier",
             "keywords": [
                 "amphp",
                 "ansi",
@@ -1292,6 +1300,11 @@
                 "ssh",
                 "telnet"
             ],
+            "support": {
+                "issues": "https://github.com/getcarrier/carrier/issues",
+                "source": "https://github.com/getcarrier/carrier",
+                "docs": "https://github.com/getcarrier/carrier/tree/main/docs"
+            },
             "transport-options": {
                 "symlink": true,
                 "relative": true

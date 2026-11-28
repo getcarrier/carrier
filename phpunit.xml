@@ -14,8 +14,8 @@
     </testsuites>
     <source>
         <include>
-            <directory>framework/src</directory>
-            <directory>app</directory>
+            <directory>packages/framework/src</directory>
+            <directory>packages/framework/kits</directory>
         </include>
     </source>
     <php>
