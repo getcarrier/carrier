@@ -40,3 +40,45 @@ jobs:
           tag: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
           user_name: github-actions[bot]
           user_email: 41898282+github-actions[bot]@users.noreply.github.com
+
+  # Redeploys carrierbbs.com after a release, or after a push to main that changed docs/.
+  deploy:
+    needs: split
+    if: vars.SPLIT_ORG != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decide whether the site needs it
+        id: check
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "${{ github.event.before }}" "$GITHUB_SHA" -- docs 2>/dev/null; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Packagist updates from a webhook on the split repository; the board image installs
+      # carrier/app from it, so wait until it lists the new tag.
+      - name: Wait for Packagist
+        if: steps.check.outputs.deploy == 'true' && startsWith(github.ref, 'refs/tags/')
+        run: |
+          for _ in $(seq 30); do
+            if curl -fsS https://repo.packagist.org/p2/carrier/app.json | grep -q "\"version\":\"${GITHUB_REF_NAME}\""; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::carrier/app ${GITHUB_REF_NAME} is not on Packagist after 5 minutes; deploying anyway"
+      - name: Ask getcarrier/infra to deploy
+        if: steps.check.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::DEPLOY_TOKEN is not set; skipping"
+            exit 0
+          fi
+          gh api repos/getcarrier/infra/dispatches -f event_type=deploy
