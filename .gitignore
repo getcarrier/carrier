@@ -1,0 +1,10 @@
+/vendor/
+/.env
+/storage/*.sqlite*
+/storage/logs/*
+/storage/keys/*
+/storage/doors/*
+!/storage/**/.gitkeep
+/.phpunit.cache/
+/.carrier/
+/.tempest/

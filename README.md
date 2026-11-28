@@ -1,0 +1,194 @@
+# Carrier
+
+[![PHP 8.5+](https://img.shields.io/badge/PHP-8.5%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Tempest 3](https://img.shields.io/badge/Tempest-3.21-6d28d9)](https://tempestphp.com)
+[![Amp v3](https://img.shields.io/badge/Amp-v3-0f766e)](https://amphp.org)
+[![Tested with Pest](https://img.shields.io/badge/tested%20with-Pest-f472b6)](https://pestphp.com)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
+![Serves telnet, SSH, rlogin and web](https://img.shields.io/badge/serves-telnet%20%C2%B7%20ssh%20%C2%B7%20rlogin%20%C2%B7%20web-1f2937)
+
+A framework for bulletin board systems, and a working BBS built on it. One PHP 8.5 process
+serves telnet, SSH, rlogin and a browser terminal at the same time, so a caller on SyncTERM can
+chat with one in Chrome. Built on [Tempest](https://tempestphp.com) for the container,
+discovery, config, ORM and console, and on [Amp](https://amphp.org) v3 for fiber-based network I/O.
+The SSH server is written in PHP too.
+
+![A tour of the board: matrix, main menu, messages, editor, doors, teleconference, amber theme](docs/images/tour.gif)
+
+## Quick start
+
+```bash
+composer install
+cp .env.example .env
+php carrier migrate --seed
+php carrier serve
+```
+
+Then call in:
+
+```bash
+telnet localhost 2323
+```
+
+```bash
+ssh -p 2222 new@localhost
+```
+
+Or open <http://localhost:8080> for the web terminal. The first account you apply for becomes
+the sysop. [Getting started](docs/getting-started.md) walks through it, from requirements to
+your first module.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Login matrix](docs/images/matrix.png) | ![Main menu](docs/images/main-menu.png) |
+| The login matrix. The art marks where the lightbar goes with `%VM1`. | The main menu. Display codes fill the side panel. |
+| ![Reading a message](docs/images/message-read.png) | ![Full-screen editor](docs/images/editor.png) |
+| Message areas with last-read pointers and quoting. | The full-screen editor, here with a quoted reply. |
+| ![Teleconference](docs/images/teleconference.png) | ![Glowcrawl](docs/images/glowcrawl.png) |
+| Teleconference: two telnet callers and one in the browser. | Glowcrawl, one of three native door games. |
+| ![Who's online](docs/images/whos-online.png) | ![Amber theme](docs/images/main-menu-amber.png) |
+| Who's online, across every transport. | The same board in the amber theme. |
+
+Every screen is in the [screenshot gallery](docs/README.md#screenshots).
+
+## What's in the box
+
+| Area | What you get |
+|---|---|
+| Transports | Telnet with option negotiation (NAWS, TTYPE, binary, raw-TCP fallback). An SSH-2 server written in PHP. RLogin with auto-login. A websocket + xterm.js browser terminal. |
+| SSH | curve25519-sha256 and diffie-hellman-group14-sha256 key exchange. ssh-ed25519 and rsa-sha2-256/512 host keys. AES-GCM, and AES-CTR with HMAC-SHA2/SHA1. Strict KEX (Terrapin). Password and keyboard-interactive auth against the user table. Guest logins (`new`, `guest`, `bbs`) go to the matrix. |
+| Terminal | Probes for ANSI, screen size, UTF-8 vs CP437 and CTerm/SyncTERM. CP437 ⇄ UTF-8 conversion on the way out. Colours go out as exact VGA (24-bit or 256-colour) on modern terminals, so the caller's colour theme can't turn dark gray into black. A key decoder for arrows, function keys and the telnet CR/LF rules. Line editing, hotkeys, prompts, baud-rate emulation. |
+| Art | `.ans`/`.asc` (CP437) and `.pipe`/`.utf8ans` (UTF-8) files, with SAUCE read and write and iCE colours. A canvas renderer that is correct on xterm-style and CTerm-style terminals. Random art variants and terminal-width variants. HTML export. |
+| Codes | Mystic/Renegade pipe colours (`\|00`–`\|31`), screen codes (`\|CL \|PA \|[X10 \|$R20`), and ENiGMA-style display codes (`%UN`, `\|BN`, …). |
+| Views | Art can hold ENiGMA-style view markers: `%ET1` for an input field, `%VM1` for a lightbar menu, `%TL1` for a text label. The BBS draws its widgets wherever the artist placed them. |
+| Menus | Hotkey or lightbar style, history, fallback menus, on-enter steps, forwarding, global commands, and ACS on menus and options. |
+| ACS | ENiGMA syntax: `SL20`, `GM[sysops]`, `FL[A]`, `!`, `&`, `\|`, parentheses, and adjacent terms ANDed. |
+| Doors | Native PHP doors are modules marked `#[Door]`. External doors run over stdio with DOOR.SYS, DOOR32.SYS, DORINFO*n*.DEF or CHAIN.TXT drop files. Node limits and minimum time left are enforced. |
+| BBS | Login matrix, apply, logon sequence, message conferences and areas with last-read pointers and quoting, a full-screen editor, private e-mail, oneliners, last callers, who's online, user list, teleconference, node paging, bulletins, voting booth, settings (theme, menu style, charset, colours, baud), system stats, and sysop tools (user editor, broadcast, kick, new areas, log viewer). |
+| Games | Glowcrawl (roguelike), Viper (snake), Hi-Lo (cards, with credits saved between calls), and The Oracle (an external door that reads DOOR32.SYS). |
+
+## A taste
+
+Nothing is registered by hand: Tempest discovers config files, menus, doors, display codes,
+access checks, web routes, event handlers and console commands in `app/`.
+
+The board's structure is one class:
+
+```php
+final class Menus implements \Carrier\Menu\Menus
+{
+    public function define(MenuRegistry $menus): void
+    {
+        $menus->define('main', function (MenuDefinition $menu) {
+            $menu->title('Main menu')->art('main');
+            $menu->option('M', 'Message areas')->goto('messages');
+            $menu->option('E', 'E-mail  (|NM new)')->module(Modules\Mail::class);
+            $menu->option('!', 'Sysop menu')->goto('sysop')->acs('SY');
+            $menu->option('G', 'Goodbye')->logoff();
+        });
+    }
+}
+```
+
+A feature is a module. Each caller runs in its own fiber, so the code reads top to bottom, and
+`ask()` waits for this caller while every other node keeps going:
+
+```php
+final class Rumors extends Module
+{
+    public function handle(Session $session, Terminal $terminal): ?Next
+    {
+        $this->header($terminal, $session, 'Rumors');
+        $rumor = trim((string) $terminal->ask('|03Your rumor |08» |15', 72));
+
+        if ($rumor !== '') {
+            $terminal->writeln("\r\n|07Thanks, |15|UN|07. Your secret is safe with us.");
+        }
+
+        $terminal->pause();
+
+        return null; // back to the menu
+    }
+}
+```
+
+A display code works in art (`%NM`), in strings (`|NM`) and, with a matching `#[AccessCheck]`,
+in ACS strings (`NM1`):
+
+```php
+#[DisplayCode('NM')]
+public function newMail(Session $session): int
+{
+    return Mail::unreadFor($session->user()->key());
+}
+```
+
+A door game is a module with an attribute:
+
+```php
+#[Door('glowcrawl', title: 'Glowcrawl', acs: 'SL20', order: 1)]
+final class Glowcrawl extends DoorGame { … }
+```
+
+## Documentation
+
+| | |
+|---|---|
+| [Getting started](docs/getting-started.md) | Install, call in, become the sysop, write a first module |
+| [Architecture](docs/architecture.md) | How one process serves every caller, and how a call flows through it |
+| [Configuration](docs/configuration.md) · [Menus](docs/menus.md) · [Modules](docs/modules.md) | Building your board |
+| [Art and display codes](docs/art.md) · [Themes](docs/themes.md) · [ACS](docs/acs.md) | Screens, codes and access rules |
+| [Doors](docs/doors.md) · [Data](docs/data.md) | Games, drop files, models and events |
+| [Transports](docs/transports.md) · [Console](docs/console.md) · [Deployment](docs/deployment.md) · [Testing](docs/testing.md) | Running it |
+
+The full index is [docs/README.md](docs/README.md).
+
+## Layout
+
+```
+carrier                 the console entry point: Carrier::console(__DIR__)->run()
+app/Config/             bbs, servers, doors, database and board config objects
+app/Menus.php           the board's structure
+app/Modules/            BBS features (each one a Module)
+app/Doors/              native door games (#[Door])
+app/Models/             Tempest ORM models
+app/Migrations/         MigratesUp classes
+app/Seeders/            the starter content
+app/Support/BoardCodes  the board's own display codes and access checks
+app/Listeners/          event handlers (the call log)
+app/Web/                #[Get] routes for the web page
+resources/themes/*/     theme.php strings + art/
+resources/bulletins/    bulletin files
+resources/web/          the browser terminal
+resources/art-src/      the script that drew the stock art
+doors/fortune/          an example external door
+framework/              the carrier/framework package (namespace Carrier\)
+tools/screenshots/      rebuilds docs/images from a seeded demo board
+docs/                   the documentation
+```
+
+## Tests
+
+```bash
+composer test
+```
+
+Unit tests cover CP437, the key decoder, pipe codes, colour modes, telnet parsing, SAUCE, the
+ANSI interpreter and its wrap rules, views and display codes, ACS, the SSH packet ciphers and host
+keys, and drop files. Feature tests start a real server on free ports and call in over telnet
+(apply, post, log off, two-node teleconference), SSH (phpseclib), rlogin and websocket. See
+[Testing](docs/testing.md).
+
+## Credits
+
+- xterm.js (MIT) for the browser terminal.
+- *The Ultimate Oldschool PC Font Pack* by VileR (CC BY-SA 4.0) for the VGA font. Licences are
+  in `resources/web/assets/vendor/`.
+- Conventions come from ENiGMA½, Mystic and Synchronet, the SAUCE spec, the CTerm documentation
+  and RFCs 854/1073/1091/1123/1282/4253/4252/4254. See [Research notes](docs/research.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
