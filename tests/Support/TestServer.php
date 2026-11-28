@@ -23,7 +23,7 @@ final class TestServer
     {
         $root = dirname(__DIR__, 2);
         [$this->telnet, $this->ssh, $this->rlogin, $this->web] = [self::port(), self::port(), self::port(), self::port()];
-        $env = [...getenv(), 'DB_DATABASE' => 'storage/testing-feature.sqlite', 'LOG_LEVEL' => 'warning', 'BBS_NODES' => '8'];
+        $env = [...getenv(), 'DB_DATABASE' => 'storage/testing-feature.sqlite', 'LOG_LEVEL' => 'warning', 'BBS_NODES' => '8', 'MAX_CONNECTIONS_PER_ADDRESS' => '4'];
 
         is_file("{$root}/storage/testing-feature.sqlite") && unlink("{$root}/storage/testing-feature.sqlite");
         exec(sprintf('cd %s && DB_DATABASE=storage/testing-feature.sqlite php carrier migrate --fresh --seed 2>&1', escapeshellarg($root)), $out, $code);
@@ -68,6 +68,18 @@ final class TestServer
     public function telnet(int $cols = 80, int $rows = 25, bool $utf8 = true): BbsClient
     {
         return new BbsClient('127.0.0.1:' . $this->telnet, $cols, $rows, $utf8);
+    }
+
+    /** The server process id, for measuring its memory. */
+    public function pid(): int
+    {
+        return (int) proc_get_status($this->process)['pid'];
+    }
+
+    /** The server's resident memory in megabytes (from ps). */
+    public function rssMegabytes(): float
+    {
+        return (int) trim((string) shell_exec('ps -o rss= -p ' . $this->pid())) / 1024;
     }
 
     public function stop(): void
