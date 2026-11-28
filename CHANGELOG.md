@@ -6,8 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-28
+
 ### Added
 
+- File areas. Callers browse, download and upload files from **T** on the main menu: a file
+  list with details, a new-files scan, uploads with FILE_ID.DIZ descriptions, and sysop approval
+  of uploads. There are daily download limits, an optional upload/download ratio, upload size
+  and type limits per area, and an optional virus scan command.
+- File stores: a local folder that paths can't leave, and S3 or any S3-compatible service (R2,
+  B2, MinIO), signed with SigV4 on Amp's HTTP client. S3 downloads use presigned URLs.
+- File transfers through the web listener. The web terminal opens a download or upload panel;
+  telnet, SSH and rlogin callers get a link, clickable with OSC 8. `Carrier\Files\FileTransfer`
+  gives modules `send()` and `receive()`. The `/files/` routes serve download links and receive uploads.
+- `Carrier\Transport\ControlChannel`, for connections that carry control messages (the websocket).
+- Display codes `FA` (current file area) and `TF` (total files).
 - `SECURITY.md`, and a section in the transports docs on what each transport protects.
 
 ### Changed
@@ -15,6 +28,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A listener's env variable (`TELNET_ADDRESS`, `SSH_ADDRESS`, `RLOGIN_ADDRESS`, `WEB_ADDRESS`)
   now turns it off with `off`, `no`, `false` or `0`, the same values the `serve` flags take.
   Before, only `off` worked; `false` bound an empty address.
+
+### Upgrading
+
+Existing boards get the framework part with `composer update`. The file areas themselves are kit
+files: `php carrier install board` copies the new ones (models, migrations, modules,
+`files.config.php`) and keeps every file that already exists, including `app/Menus.php` and the
+seeder. Add the `files` menu, the **T** option and the two sysop options to your `app/Menus.php`
+as the kit's does, run `php carrier migrate`, and create areas with **N** on the sysop menu.
 
 ## [0.2.2] - 2026-11-28
 
@@ -86,7 +107,8 @@ First release on Packagist.
   Websocket messages are capped at 64 KiB.
 - Address blocks match IPv6 CIDR ranges.
 
-[Unreleased]: https://github.com/getcarrier/carrier/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/getcarrier/carrier/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/getcarrier/carrier/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/getcarrier/carrier/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/getcarrier/carrier/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/getcarrier/carrier/releases/tag/v0.2.0

@@ -140,8 +140,11 @@ Depth: `docs/data.md`. SQLite through Tempest's ORM. `DB_DATABASE` (default
 - The framework owns `users`: `packages/framework/src/Auth/User.php` and
   `Auth/Migrations/CreateUsersTable.php` (`2026-11-28_000001_create_users_table`).
 - The board kit owns callers, conferences, message areas, messages, message pointers, mail,
-  oneliners, polls (options, votes), door scores and door states:
-  `packages/framework/kits/board/app/Models/` and `app/Migrations/` (`000002` to `000013`).
+  oneliners, polls (options, votes), door scores, door states, file areas, file entries and file
+  downloads: `packages/framework/kits/board/app/Models/` and `app/Migrations/` (`000002` to `000016`).
+- Files live in stores (`Carrier\Files\Storage\FileStore`: `LocalStore`, `S3Store`), not in the
+  database. Modules move them with `Carrier\Files\FileTransfer::send()`/`receive()`, which go
+  through the web listener's `/files/` links; see `docs/files.md`.
 
 To add a table:
 

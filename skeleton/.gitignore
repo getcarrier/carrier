@@ -4,6 +4,7 @@
 /storage/logs/*
 /storage/keys/*
 /storage/doors/*
+/storage/files/
 !/storage/**/.gitkeep
 /.phpunit.cache/
 /.carrier/

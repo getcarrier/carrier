@@ -2,57 +2,6 @@
 
 declare(strict_types=1);
 
-use Tests\Support\BbsClient;
-
-/** Answer the connect pause and land on the matrix. */
-function matrix(BbsClient $client): BbsClient
-{
-    $client->expect('/Press any key/', 8);
-    $client->clear()->send(' ');
-    $client->expect('/Hang up/');
-
-    return $client;
-}
-
-function login(BbsClient $client, string $handle, string $password): BbsClient
-{
-    matrix($client)->clear()->send('L');
-    $client->expect('/Password/');
-    $client->send("{$handle}\r");
-    usleep(150_000);
-    $client->clear()->send("{$password}\r");
-    $client->expect('/Welcome back/', 8);
-
-    return $client;
-}
-
-/**
- * Walk the logon sequence to the main menu, answering whatever comes up:
- * the logon art, new mail, new bulletins, oneliners and last callers.
- */
-function toMain(BbsClient $client, bool $readMail = false): BbsClient
-{
-    $client->clear()->send(' ');
-
-    for ($i = 0; $i < 12; $i++) {
-        [$prompt] = $client->expect('/Read (it|them) now\?|Add a oneliner\?|Press any key|Goodbye\s*$/', 8);
-        $client->clear();
-
-        match (true) {
-            str_starts_with($prompt, 'Read') => $client->send($readMail ? 'y' : 'n'),
-            str_starts_with($prompt, 'Add') => $client->send('n'),
-            str_starts_with($prompt, 'Press') => $client->send(' '),
-            default => null,
-        };
-
-        if (str_starts_with($prompt, 'Goodbye')) {
-            return $client;
-        }
-    }
-
-    throw new RuntimeException('Never reached the main menu');
-}
-
 it('applies for an account, posts a message and logs off', function () {
     $client = server()->telnet();
     matrix($client)->clear()->send('A');

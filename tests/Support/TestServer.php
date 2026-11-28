@@ -23,10 +23,11 @@ final class TestServer
     {
         $root = dirname(__DIR__, 2);
         [$this->telnet, $this->ssh, $this->rlogin, $this->web] = [self::port(), self::port(), self::port(), self::port()];
-        $env = [...getenv(), 'DB_DATABASE' => 'storage/testing-feature.sqlite', 'LOG_LEVEL' => 'warning', 'BBS_NODES' => '8', 'MAX_CONNECTIONS_PER_ADDRESS' => '4'];
+        $env = [...getenv(), 'DB_DATABASE' => 'storage/testing-feature.sqlite', 'FILES_ROOT' => 'storage/testing-files', 'LOG_LEVEL' => 'warning', 'BBS_NODES' => '8', 'MAX_CONNECTIONS_PER_ADDRESS' => '4'];
 
         is_file("{$root}/storage/testing-feature.sqlite") && unlink("{$root}/storage/testing-feature.sqlite");
-        exec(sprintf('cd %s && DB_DATABASE=storage/testing-feature.sqlite php carrier migrate --fresh --seed 2>&1', escapeshellarg($root)), $out, $code);
+        exec('rm -rf ' . escapeshellarg("{$root}/storage/testing-files"));
+        exec(sprintf('cd %s && DB_DATABASE=storage/testing-feature.sqlite FILES_ROOT=storage/testing-files php carrier migrate --fresh --seed 2>&1', escapeshellarg($root)), $out, $code);
 
         if ($code !== 0) {
             throw new \RuntimeException("migrate failed:\n" . implode("\n", $out));

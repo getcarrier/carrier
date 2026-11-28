@@ -35,7 +35,7 @@ composer create-project carrier/app my-board
 
 This creates `my-board/` from the starter project. It copies the `board` and `web` kits into
 `app/` and `resources/`, writes `.env`, and creates the SQLite database with starter content:
-message areas, a welcome thread, a poll and a few oneliners.
+message areas, a welcome thread, a poll, a few oneliners and file areas.
 
 ```bash
 cd my-board
@@ -99,6 +99,7 @@ Every screen is in the [screenshot gallery](docs/README.md#screenshots).
 | ACS | ENiGMA syntax: `SL20`, `GM[sysops]`, `FL[A]`, `!`, `&`, `\|`, parentheses, and adjacent terms ANDed. |
 | Doors | Native PHP doors are modules marked `#[Door]`. External doors run over stdio with DOOR.SYS, DOOR32.SYS, DORINFO*n*.DEF or CHAIN.TXT drop files. Node limits and minimum time left are enforced. |
 | BBS | Login matrix, apply, logon sequence, message conferences and areas with last-read pointers and quoting, a full-screen editor, private e-mail, oneliners, last callers, who's online, user list, teleconference, node paging, bulletins, voting booth, settings (theme, menu style, charset, colours, baud), system stats, and sysop tools (user editor, broadcast, kick, new areas, log viewer). |
+| Files | File areas with downloads, uploads, FILE_ID.DIZ descriptions, new-files scan, sysop approval, daily limits and ratios. Files live in a local folder or an S3-compatible bucket. The web terminal saves and picks files itself; telnet and SSH callers get a link. |
 | Games | Glowcrawl (roguelike), Viper (snake), Hi-Lo (cards, with credits saved between calls), and The Oracle (an external door that reads DOOR32.SYS). |
 
 ## A taste
