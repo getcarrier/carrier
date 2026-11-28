@@ -1,8 +1,9 @@
 name: Split packages
 
-# Pushes packages/framework and skeleton/ to their own read-only repositories, the way
-# Tempest and Laravel publish theirs. Inactive until the SPLIT_ORG repository variable names the
-# GitHub organization and SPLIT_TOKEN holds a token that can push to its repositories.
+# Pushes packages/framework, skeleton/ and docs/ to their own read-only repositories, the way
+# Tempest and Laravel publish theirs. The website pulls getcarrier/docs, as laravel.com pulls
+# laravel/docs. Inactive until the SPLIT_ORG repository variable names the GitHub organization
+# and SPLIT_TOKEN holds a token that can push to its framework, app and docs repositories.
 
 on:
   push:
@@ -19,6 +20,7 @@ jobs:
         package:
           - { directory: packages/framework, repository: framework }
           - { directory: skeleton, repository: app }
+          - { directory: docs, repository: docs }
     steps:
       - uses: actions/checkout@v4
       - uses: symplify/monorepo-split-github-action@v2.4.5
