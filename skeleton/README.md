@@ -1,6 +1,6 @@
 # My board
 
-A bulletin board system on [Carrier](https://github.com/getcarrier/carrier).
+A bulletin board system on [Carrier](https://carrierbbs.com). Documentation: [carrierbbs.com/docs](https://carrierbbs.com/docs).
 
 ```bash
 php carrier serve

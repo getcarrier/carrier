@@ -4,6 +4,8 @@ Carrier is a framework for bulletin board systems plus a working board built on 
 process serves telnet, SSH, rlogin and a browser terminal at once, on Tempest 3.21 (container,
 discovery, config, ORM, console) and Amp v3 (fibers on the Revolt event loop). The SSH server is
 PHP too. This repository is the development monorepo; read `docs/README.md` for the full index.
+The website is https://carrierbbs.com (source: getcarrier/website), serving these docs at
+/docs and a live demo board.
 
 ## Layout
 

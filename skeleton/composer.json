@@ -9,11 +9,11 @@
         "ssh",
         "carrier"
     ],
-    "homepage": "https://github.com/getcarrier/carrier",
+    "homepage": "https://carrierbbs.com",
     "support": {
         "issues": "https://github.com/getcarrier/carrier/issues",
         "source": "https://github.com/getcarrier/carrier",
-        "docs": "https://github.com/getcarrier/carrier/tree/main/docs"
+        "docs": "https://carrierbbs.com/docs"
     },
     "authors": [
         {
