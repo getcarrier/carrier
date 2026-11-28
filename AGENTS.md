@@ -249,7 +249,8 @@ Depth: `docs/art.md`, `docs/themes.md`.
   `docs/images/`, rerun `tools/screenshots/capture.sh`.
 - User-visible changes get a line under `## [Unreleased]` in `CHANGELOG.md`. A release renames
   that heading to the version and date and bumps `Carrier::VERSION`. A minor release (0.x.0) also
-  bumps the `carrier/framework` constraint in `skeleton/composer.json`, or new boards keep
-  installing the previous minor.
+  bumps the `carrier/framework` constraint in `skeleton/composer.json` and the `dev-main` branch
+  alias in `packages/framework/composer.json`, or new boards keep installing the previous minor
+  and `composer test:skeleton` can't use the checkout's framework.
 - Every relative link in `docs/`, `README.md` and `brand/README.md` resolves to an existing file
   and heading.
