@@ -244,5 +244,7 @@ Depth: `docs/art.md`, `docs/themes.md`.
 - Behaviour changes update the matching page in `docs/` in the same change, including counts,
   defaults and tables that describe the code. When a change alters a screen shown in
   `docs/images/`, rerun `tools/screenshots/capture.sh`.
+- User-visible changes get a line under `## [Unreleased]` in `CHANGELOG.md`. A release renames
+  that heading to the version and date and bumps `Carrier::VERSION`.
 - Every relative link in `docs/`, `README.md` and `brand/README.md` resolves to an existing file
   and heading.
