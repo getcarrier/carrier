@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+[![Packagist](https://img.shields.io/packagist/v/carrier/framework?label=carrier%2Fframework&color=0000AA)](https://packagist.org/packages/carrier/framework)
+[![Tests](https://github.com/getcarrier/carrier/actions/workflows/tests.yml/badge.svg)](https://github.com/getcarrier/carrier/actions/workflows/tests.yml)
 [![PHP 8.5+](https://img.shields.io/badge/PHP-8.5%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Tempest 3](https://img.shields.io/badge/Tempest-3.21-6d28d9)](https://tempestphp.com)
 [![Amp v3](https://img.shields.io/badge/Amp-v3-0f766e)](https://amphp.org)
