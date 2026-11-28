@@ -95,3 +95,32 @@ it('serves the web terminal over a websocket and the status API over HTTP', func
     expect($output)->toContain('CONNECT 115200/WEB/UTF-8');
     $connection->close();
 });
+
+it('lets a web caller tap through the connect screen and tap a menu item', function () {
+    $connection = connect('ws://127.0.0.1:' . server()->web . '/ws');
+    $connection->sendText(json_encode(['type' => 'hello', 'cols' => 80, 'rows' => 25]));
+    $output = '';
+    $until = static function (string $needle) use ($connection, &$output): void {
+        while (! str_contains($output, $needle) && ($message = $connection->receive()) !== null) {
+            $output .= $message->buffer();
+
+            if (str_contains($output, "\e[6n")) {
+                $connection->sendBinary("\e[25;80R");
+                $output = str_replace("\e[6n", '', $output);
+            }
+        }
+    };
+
+    $until('Press any key');
+    expect($output)->toContain("\e[?1000h\e[?1006h"); // the board asked for clicks and taps
+
+    $connection->sendBinary("\e[<0;40;20M\e[<0;40;20m"); // tap anywhere
+    $until('Hang up');
+
+    $output = '';
+    $connection->sendBinary("\e[<0;31;13M\e[<0;31;13m"); // tap "Apply for an account" in the matrix lightbar
+    $until('Handle');
+
+    expect($output)->toContain('Pick a handle');
+    $connection->close();
+});

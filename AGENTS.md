@@ -125,6 +125,7 @@ $terminal->text($userInput);                          // literal, no codes
 $terminal->writeln('|07Hi ' . PipeCodes::escape($handle));
 $line = $terminal->ask('|03Handle: |15', 24);          // ?string, suspends this fiber
 $key = $terminal->readKey(timeout: 5.0);               // ?Key; Key::is(KeyCode::Escape), isChar('Q')
+$event = $terminal->readInput();                      // Key|Mouse|null: also clicks and taps (web terminal)
 $choice = $terminal->hotkey('YNQ', escapable: true);
 $terminal->pause();
 ```
