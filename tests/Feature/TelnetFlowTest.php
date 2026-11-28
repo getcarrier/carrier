@@ -159,3 +159,14 @@ it('delivers node messages and teleconference lines between callers', function (
     $alice->close();
     $bob->close();
 });
+
+it('returns to the matrix when Escape cancels an application', function () {
+    $client = server()->telnet();
+    matrix($client)->clear()->send('A');
+    $client->expect('/Handle/');
+    $client->clear()->key('escape');
+
+    // Back at the matrix, still connected: the caller can choose again.
+    $client->expect('/Hang up/', 5);
+    expect($client->plain())->not->toContain('NO CARRIER');
+});
