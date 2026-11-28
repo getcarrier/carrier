@@ -52,6 +52,10 @@ One process now serves telnet, SSH, rlogin (port 2513) and the web. Call in with
 
 The first account you apply for becomes the sysop.
 
+Every listener is on by default, and telnet and rlogin are plaintext, as on the BBSes they come
+from. Set `TELNET_ADDRESS`, `SSH_ADDRESS`, `RLOGIN_ADDRESS` or `WEB_ADDRESS` to `off` in `.env`
+to turn one off; see [Transports](docs/transports.md#what-each-transport-protects).
+
 The board's code is yours: menus in `app/Menus.php`, features in `app/Modules/`, settings in
 `app/Config/` and `.env`. Add the door games or the amber theme with:
 
@@ -211,6 +215,9 @@ teleconference), SSH (phpseclib), rlogin and websocket.
 
 `composer test:skeleton` builds a new board from `skeleton/`, installs every kit and calls in.
 See [Testing](docs/testing.md).
+
+Changes are listed in [CHANGELOG.md](CHANGELOG.md). Report vulnerabilities privately, as
+[SECURITY.md](SECURITY.md) describes.
 
 ### Repository layout
 
