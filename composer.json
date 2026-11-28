@@ -1,11 +1,11 @@
 {
-    "name": "carrier/bbs",
-    "description": "A bulletin board system built on the Carrier framework.",
+    "name": "carrier/monorepo",
+    "description": "Development monorepo for Carrier: the framework package, its kits, the starter project, tests and docs.",
     "type": "project",
     "license": "MIT",
     "require": {
         "php": ">=8.5",
-        "carrier/framework": "@dev"
+        "carrier/framework": "^0.2@dev"
     },
     "require-dev": {
         "amphp/websocket-client": "^2.0",
@@ -15,7 +15,7 @@
     "repositories": [
         {
             "type": "path",
-            "url": "framework",
+            "url": "packages/framework",
             "options": {
                 "symlink": true
             }
@@ -23,7 +23,11 @@
     ],
     "autoload": {
         "psr-4": {
-            "App\\": "app/"
+            "App\\": [
+                "packages/framework/kits/board/app/",
+                "packages/framework/kits/web/app/",
+                "packages/framework/kits/games/app/"
+            ]
         }
     },
     "autoload-dev": {
@@ -32,7 +36,8 @@
         }
     },
     "scripts": {
-        "test": "pest"
+        "test": "pest",
+        "test:skeleton": "tools/skeleton/test.sh"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

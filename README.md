@@ -1,4 +1,9 @@
-# Carrier
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/carrier-lockup-dark.svg">
+    <img alt="Carrier" src="brand/carrier-lockup-light.svg" width="324" height="36">
+  </picture>
+</h1>
 
 [![PHP 8.5+](https://img.shields.io/badge/PHP-8.5%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Tempest 3](https://img.shields.io/badge/Tempest-3.21-6d28d9)](https://tempestphp.com)
@@ -16,6 +21,8 @@ The SSH server is written in PHP too.
 ![A tour of the board: matrix, main menu, messages, editor, doors, teleconference, amber theme](docs/images/tour.gif)
 
 ## Quick start
+
+Try the demo board from a checkout of this repository:
 
 ```bash
 composer install
@@ -35,8 +42,14 @@ ssh -p 2222 new@localhost
 ```
 
 Or open <http://localhost:8080> for the web terminal. The first account you apply for becomes
-the sysop. [Getting started](docs/getting-started.md) walks through it, from requirements to
-your first module.
+the sysop.
+
+To start a board of your own, use the starter project, `carrier/app`. Once it's on Packagist,
+that's `composer create-project carrier/app my-board`. Until then, [Create a
+board](docs/kits.md#create-a-board) builds it from this checkout. The board's features come as
+kits that `php carrier install` copies into your project: `board`, `web`, `games` and `amber`.
+[Getting started](docs/getting-started.md) walks through it, from requirements to your first
+module.
 
 ## Screenshots
 
@@ -141,32 +154,36 @@ final class Glowcrawl extends DoorGame { … }
 | [Configuration](docs/configuration.md) · [Menus](docs/menus.md) · [Modules](docs/modules.md) | Building your board |
 | [Art and display codes](docs/art.md) · [Themes](docs/themes.md) · [ACS](docs/acs.md) | Screens, codes and access rules |
 | [Doors](docs/doors.md) · [Data](docs/data.md) | Games, drop files, models and events |
+| [Kits and the starter project](docs/kits.md) | `carrier/app`, `php carrier install`, writing an installer, the repository layout |
 | [Transports](docs/transports.md) · [Console](docs/console.md) · [Deployment](docs/deployment.md) · [Testing](docs/testing.md) | Running it |
 
 The full index is [docs/README.md](docs/README.md).
 
 ## Layout
 
+This is the development monorepo, the way `tempestphp/tempest-framework` is for Tempest. The
+framework and the starter project are published from it as separate packages; see
+[kits](docs/kits.md#how-this-repository-is-laid-out).
+
 ```
-carrier                 the console entry point: Carrier::console(__DIR__)->run()
-app/Config/             bbs, servers, doors, database and board config objects
-app/Menus.php           the board's structure
-app/Modules/            BBS features (each one a Module)
-app/Doors/              native door games (#[Door])
-app/Models/             Tempest ORM models
-app/Migrations/         MigratesUp classes
-app/Seeders/            the starter content
-app/Support/BoardCodes  the board's own display codes and access checks
-app/Listeners/          event handlers (the call log)
-app/Web/                #[Get] routes for the web page
-resources/themes/*/     theme.php strings + art/
-resources/bulletins/    bulletin files
-resources/web/          the browser terminal
-resources/art-src/      the script that drew the stock art
-doors/fortune/          an example external door
-framework/              the carrier/framework package (namespace Carrier\)
-tools/screenshots/      rebuilds docs/images from a seeded demo board
-docs/                   the documentation
+packages/framework/            carrier/framework (namespace Carrier\)
+  src/                         transports, terminal, art, menus, ACS, doors, accounts, console
+  kits/board/                  the BBS, copied into app/ and resources/ by `install board`
+    app/Menus.php              the board's structure
+    app/Modules/               BBS features (each one a Module)
+    app/Models/, Migrations/   Tempest ORM models and MigratesUp classes
+    app/Config/                bbs, servers, database and board config objects
+    resources/themes/default/  theme.php strings + art/
+  kits/web/                    the browser terminal
+  kits/games/                  native door games (#[Door]) and an external door
+  kits/amber/                  the amber theme
+skeleton/                      carrier/app, the starter project
+carrier                        the console entry point: Carrier::console(__DIR__)->run()
+resources/, doors/             symlinks into the kits, so the root runs every kit live
+tests/                         the Pest suite
+tools/                         the art and logo generators, the screenshot pipeline, the skeleton test
+docs/                          the documentation
+brand/                         the logo files, drawn by tools/brand/build.php
 ```
 
 ## Tests
@@ -175,11 +192,17 @@ docs/                   the documentation
 composer test
 ```
 
-Unit tests cover CP437, the key decoder, pipe codes, colour modes, telnet parsing, SAUCE, the
-ANSI interpreter and its wrap rules, views and display codes, ACS, the SSH packet ciphers and host
-keys, and drop files. Feature tests start a real server on free ports and call in over telnet
-(apply, post, log off, two-node teleconference), SSH (phpseclib), rlogin and websocket. See
-[Testing](docs/testing.md).
+```bash
+composer test:skeleton
+```
+
+`test:skeleton` builds a new board from `skeleton/`, installs every kit and calls in.
+
+Unit tests cover CP437, the key decoder, pipe codes, colour modes, telnet parsing, SAUCE, the ANSI
+interpreter and its wrap rules, views and display codes, ACS, the SSH packet ciphers and host
+keys, drop files and the kit installer. Feature tests start a real server on free ports and call
+in over telnet (apply, post, log off, two-node teleconference), SSH (phpseclib), rlogin and
+websocket. See [Testing](docs/testing.md).
 
 ## Credits
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "196f678ebf787c22737701f065421915",
+    "content-hash": "eef689994a84f2b161e99910d6580807",
     "packages": [
         {
             "name": "amphp/amp",
@@ -1242,8 +1242,8 @@
             "version": "dev-main",
             "dist": {
                 "type": "path",
-                "url": "framework",
-                "reference": "a30b4745fb77039240a92e28c7c7dac74201a78b"
+                "url": "packages/framework",
+                "reference": "7041696863253b920053b6d97bdace470eab0d0c"
             },
             "require": {
                 "amphp/amp": "^3.1",
@@ -1266,7 +1266,15 @@
                 "tempest/database": "^3.21",
                 "tempest/event-bus": "^3.21"
             },
+            "suggest": {
+                "ext-pcntl": "Shuts the server down cleanly on Ctrl-C"
+            },
             "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "0.2.x-dev"
+                }
+            },
             "autoload": {
                 "psr-4": {
                     "Carrier\\": "src/"

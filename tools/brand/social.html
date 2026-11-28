@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carrier social preview</title>
+<!-- The screenshot is a 2× capture shown at exactly half size, so its VGA pixels stay whole. Rendered to brand/carrier-social.png by tools/brand/build.php (1280×640, GitHub's social preview size). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650&display=swap">
+<style>
+  @font-face { font-family: "Web437 IBM VGA 8x16"; src: url("../../packages/framework/kits/web/resources/web/assets/vendor/Web437_IBM_VGA_8x16.woff") format("woff"); }
+  :root {
+    --surface: #0A0C1C; --ink: #E7E9F7; --ink-muted: #A2A7C9; --accent: #55FFFF; --line-strong: #646A96;
+    --term-bg: #000000; --font-sans: Inter, ui-sans-serif, system-ui, sans-serif; --font-vga: "Web437 IBM VGA 8x16", monospace;
+  }
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: var(--surface); color: var(--ink); font-family: var(--font-sans); }
+  .rule { position: absolute; left: 0; right: 0; font: 16px/16px var(--font-vga); color: var(--accent); white-space: nowrap; overflow: hidden; -webkit-font-smoothing: none; }
+  .rule.top { top: 32px; } .rule.bottom { bottom: 32px; color: #0000AA; }
+  .text { position: absolute; left: 72px; top: 144px; width: 464px; display: grid; gap: 28px; }
+  .lockup { width: 432px; height: 48px; image-rendering: pixelated; }
+  h1 { margin: 0; font-size: 38px; line-height: 46px; font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; }
+  p { margin: 0; font-size: 20px; line-height: 30px; color: var(--ink-muted); }
+  .tags { display: flex; gap: 8px; }
+  .tag { font: 16px/16px var(--font-vga); padding: 2px 8px; color: var(--ink-muted); border: 1px solid var(--line-strong); border-radius: 3px; -webkit-font-smoothing: none; }
+  .shot { position: absolute; right: 64px; top: 120px; width: 640px; height: 400px; background: var(--term-bg); box-shadow: 8px 8px 0 0 rgba(0, 0, 0, 0.6); image-rendering: pixelated; }
+</style>
+</head>
+<body>
+  <div class="rule top" aria-hidden="true">░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░</div>
+  <div class="text">
+    <img class="lockup" src="../../brand/carrier-lockup-dark.svg" alt="Carrier">
+    <h1>Bulletin board systems in modern PHP</h1>
+    <p>Telnet, SSH, rlogin and a browser terminal from one process. ANSI art, menus, doors and teleconference included.</p>
+    <div class="tags"><span class="tag">php 8.5</span><span class="tag">telnet</span><span class="tag">ssh</span><span class="tag">rlogin</span><span class="tag">web</span></div>
+  </div>
+  <img class="shot" src="../../docs/images/main-menu.png" alt="">
+  <div class="rule bottom" aria-hidden="true">▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀</div>
+</body>
+</html>

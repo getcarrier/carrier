@@ -1,0 +1,46 @@
+{
+    "name": "carrier/app",
+    "description": "A new bulletin board system on Carrier.",
+    "type": "project",
+    "license": "MIT",
+    "keywords": [
+        "bbs",
+        "telnet",
+        "ssh",
+        "carrier"
+    ],
+    "homepage": "https://github.com/getcarrier/carrier",
+    "support": {
+        "issues": "https://github.com/getcarrier/carrier/issues",
+        "source": "https://github.com/getcarrier/carrier",
+        "docs": "https://github.com/getcarrier/carrier/tree/main/docs"
+    },
+    "authors": [
+        {
+            "name": "Helge Sverre",
+            "homepage": "https://helgesver.re"
+        }
+    ],
+    "require": {
+        "php": ">=8.5",
+        "carrier/framework": "^0.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php carrier install board",
+            "@php carrier install web",
+            "@php carrier migrate --seed"
+        ]
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}
