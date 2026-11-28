@@ -10,6 +10,12 @@ on:
     branches: [main]
     tags: ['v*']
 
+# A push to main and a tag push arrive together; run them one after the other so both splits
+# don't race to update the same branch.
+concurrency:
+  group: split
+  cancel-in-progress: false
+
 jobs:
   split:
     if: vars.SPLIT_ORG != ''
