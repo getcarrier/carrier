@@ -20,36 +20,47 @@ The SSH server is written in PHP too.
 
 ![A tour of the board: matrix, main menu, messages, editor, doors, teleconference, amber theme](docs/images/tour.gif)
 
-## Quick start
+## Installation
 
-Try the demo board from a checkout of this repository:
+You need PHP 8.5 (CLI) with the `gmp`, `intl`, `mbstring`, `openssl`, `pdo_sqlite`, `sodium` and
+`pcntl` extensions, and Composer 2.
 
 ```bash
-composer install
-cp .env.example .env
-php carrier migrate --seed
+composer create-project carrier/app my-board
+```
+
+This creates `my-board/` from the starter project. It copies the `board` and `web` kits into
+`app/` and `resources/`, writes `.env`, and creates the SQLite database with starter content:
+message areas, a welcome thread, a poll and a few oneliners.
+
+```bash
+cd my-board
 php carrier serve
 ```
 
-Then call in:
+One process now serves telnet, SSH, rlogin (port 2513) and the web. Call in with any of these:
+
+| Client | Command |
+|---|---|
+| Telnet | `telnet localhost 2323` |
+| SSH, as a guest | `ssh -p 2222 new@localhost` |
+| Browser | <http://localhost:8080> |
+
+The first account you apply for becomes the sysop.
+
+The board's code is yours: menus in `app/Menus.php`, features in `app/Modules/`, settings in
+`app/Config/` and `.env`. Add the door games or the amber theme with:
 
 ```bash
-telnet localhost 2323
+php carrier install games
 ```
 
 ```bash
-ssh -p 2222 new@localhost
+php carrier install amber
 ```
 
-Or open <http://localhost:8080> for the web terminal. The first account you apply for becomes
-the sysop.
-
-To start a board of your own, use the starter project, `carrier/app`. Once it's on Packagist,
-that's `composer create-project carrier/app my-board`. Until then, [Create a
-board](docs/kits.md#create-a-board) builds it from this checkout. The board's features come as
-kits that `php carrier install` copies into your project: `board`, `web`, `games` and `amber`.
-[Getting started](docs/getting-started.md) walks through it, from requirements to your first
-module.
+[Getting started](docs/getting-started.md) goes from here to your first module, and
+[Kits](docs/kits.md) covers what each kit contains and how to bring in updates.
 
 ## Screenshots
 
@@ -159,11 +170,45 @@ final class Glowcrawl extends DoorGame { … }
 
 The full index is [docs/README.md](docs/README.md).
 
-## Layout
+## Working on Carrier
 
-This is the development monorepo, the way `tempestphp/tempest-framework` is for Tempest. The
-framework and the starter project are published from it as separate packages; see
-[kits](docs/kits.md#how-this-repository-is-laid-out).
+This repository is the development monorepo. The framework and the starter project are split
+from it into [getcarrier/framework](https://github.com/getcarrier/framework) and
+[getcarrier/app](https://github.com/getcarrier/app), which are read-only. Issues and pull
+requests belong here.
+
+To run the demo board from a checkout:
+
+```bash
+git clone https://github.com/getcarrier/carrier
+cd carrier
+composer install
+cp .env.example .env
+php carrier migrate --seed
+php carrier serve
+```
+
+The root runs every kit straight from `packages/framework/kits`, so edits there take effect on
+the next start.
+
+```bash
+composer test
+```
+
+```bash
+composer test:skeleton
+```
+
+`composer test` runs the Pest suite. Unit tests cover CP437, the key decoder, pipe codes, colour
+modes, telnet parsing, SAUCE, the ANSI interpreter and its wrap rules, views and display codes,
+ACS, the SSH packet ciphers and host keys, drop files and the kit installer. Feature tests start
+a real server on free ports and call in over telnet (apply, post, log off, two-node
+teleconference), SSH (phpseclib), rlogin and websocket.
+
+`composer test:skeleton` builds a new board from `skeleton/`, installs every kit and calls in.
+See [Testing](docs/testing.md).
+
+### Repository layout
 
 ```
 packages/framework/            carrier/framework (namespace Carrier\)
@@ -185,24 +230,6 @@ tools/                         the art and logo generators, the screenshot pipel
 docs/                          the documentation
 brand/                         the logo files, drawn by tools/brand/build.php
 ```
-
-## Tests
-
-```bash
-composer test
-```
-
-```bash
-composer test:skeleton
-```
-
-`test:skeleton` builds a new board from `skeleton/`, installs every kit and calls in.
-
-Unit tests cover CP437, the key decoder, pipe codes, colour modes, telnet parsing, SAUCE, the ANSI
-interpreter and its wrap rules, views and display codes, ACS, the SSH packet ciphers and host
-keys, drop files and the kit installer. Feature tests start a real server on free ports and call
-in over telnet (apply, post, log off, two-node teleconference), SSH (phpseclib), rlogin and
-websocket. See [Testing](docs/testing.md).
 
 ## Credits
 
