@@ -23,7 +23,7 @@
     ],
     "require": {
         "php": ">=8.5",
-        "carrier/framework": "^0.2"
+        "carrier/framework": "^0.3"
     },
     "autoload": {
         "psr-4": {

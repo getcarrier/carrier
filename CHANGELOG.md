@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-11-28
+
+### Fixed
+
+- carrier/app requires carrier/framework `^0.3`. 0.3.0 still asked for `^0.2`, so a new board got
+  the 0.2 framework and no file areas.
+
 ## [0.3.0] - 2026-11-28
 
 ### Added
@@ -107,7 +114,8 @@ First release on Packagist.
   Websocket messages are capped at 64 KiB.
 - Address blocks match IPv6 CIDR ranges.
 
-[Unreleased]: https://github.com/getcarrier/carrier/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/getcarrier/carrier/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/getcarrier/carrier/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/getcarrier/carrier/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/getcarrier/carrier/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/getcarrier/carrier/compare/v0.2.0...v0.2.1
